@@ -1,0 +1,16 @@
+name: hello world
+
+on: push
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Say hello
+        run: echo "hello github actions"
+
+      - name: List the repository files
+        run: ls -la
