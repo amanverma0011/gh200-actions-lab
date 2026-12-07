@@ -1,0 +1,38 @@
+name: multiOS runners
+
+on:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Git version
+        run: git --version
+
+      - name: Show operating system
+        run: |
+          echo "OS is $RUNNER_OS"
+          cat /etc/os-release
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check Git version
+        run: git --version
+
+      - name: Show operating system
+        run: |
+          Write-Output "OS is $env:RUNNER_OS"
+          Get-ComputerInfo | Select-Object OsName, OsVersion, OsBuildNumber
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - name: Check Git version
+        run: git --version
+
+      - name: Show operating system
+        run: |
+          echo "OS is $RUNNER_OS"
+          sw_vers
