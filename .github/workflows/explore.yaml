@@ -1,6 +1,6 @@
 name: explore runs
 
-on: push
+on: workflow_dispatch
 
 jobs:
   job-1:
