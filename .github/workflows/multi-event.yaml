@@ -1,0 +1,14 @@
+name: multi-event
+
+on:
+  push:
+  workflow_dispatch:
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  show_event:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show Event
+        run: echo "This run was triggered by ${{ github.event_name }}"
