@@ -1,10 +1,10 @@
 name: multi-event
 
 on:
-  push:
+  #push:
   workflow_dispatch:
-  issues:
-    types: [opened, labeled]
+ # issues:
+  #  types: [opened, labeled]
 
 jobs:
   show_event:
