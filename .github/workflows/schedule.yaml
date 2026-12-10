@@ -1,0 +1,36 @@
+name: Scheduled
+
+on:
+  schedule:
+    # Run every 5 minutes (UTC)
+    - cron: '*/1 * * * *'
+
+    # Run at 9:30 AM, Monday to Friday (Asia/Kolkata)
+    - cron: '30 9 * * 1-5'
+      timezone: Asia/Kolkata
+
+  workflow_dispatch:
+
+jobs:
+  scheduled-job:
+    name: Scheduled Workflow Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Greeting
+        run: echo "Hello! GitHub Actions Scheduled Workflow is running."
+
+      - name: Display Current Date and Time
+        run: date
+
+      - name: Display Trigger Event
+        run: echo "Workflow triggered successfully!"
+
+      - name: Display Repository Information
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF"
+          echo "Event: $GITHUB_EVENT_NAME"
