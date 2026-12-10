@@ -1,0 +1,19 @@
+name: filters
+
+on:
+  push:
+    branches:
+      - main
+      - 'release/*'
+      - '!release/*-alpha'
+    tags:
+      - 'v*'
+    paths:
+      - 'src/**'
+
+jobs:
+  filtered:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show matched filter
+        run: echo "Filters matched for ${{ github.ref }}"
