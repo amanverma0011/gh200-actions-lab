@@ -3,7 +3,7 @@ name: Scheduled
 on:
   schedule:
     # Run every 5 minutes (UTC)
-    - cron: '*/1 * * * *'
+    - cron: '*/5 * * * *'
 
     # Run at 9:30 AM, Monday to Friday (Asia/Kolkata)
     - cron: '30 9 * * 1-5'
