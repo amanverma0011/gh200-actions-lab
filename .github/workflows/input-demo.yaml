@@ -1,0 +1,56 @@
+
+name: inputs-demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Target environment"
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+        default: dev
+        required: true
+
+      dry-run:
+        description: "Dry run only"
+        type: boolean
+        default: true
+        required: true
+
+      replicas:
+        description: "Number of replicas"
+        type: number
+        default: 1
+        required: true
+
+      note:
+        description: "Optional note"
+        type: string
+        required: false
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print inputs
+        env:
+          TARGET: ${{ inputs.target }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          echo "Target: $TARGET"
+          echo "Replicas: ${{ inputs.replicas }}"
+          echo "Note: $NOTE"
+
+      - name: Only when not dry-run
+        if: ${{ !inputs.dry-run }}
+        run: |
+          echo "Real deployment step runs"
+
+      - name: Type checks
+        run: |
+          echo "inputs.dry-run is true: ${{ inputs.dry-run == true }}"
+          echo "github.event.inputs.dry-run is true: ${{ github.event.inputs.dry-run == 'true' }}"
