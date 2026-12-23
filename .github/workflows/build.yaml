@@ -1,0 +1,22 @@
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      fail:
+        description: 'Fail the build'
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Building
+        run: echo "Building"
+
+      - name: Run exit 1
+        if: ${{ inputs.fail }}
+        run: exit 1
