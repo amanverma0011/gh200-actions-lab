@@ -1,0 +1,52 @@
+name: pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      breaktests:
+        description: 'Break the test job'
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: echo "Building application"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test
+        run: echo "Running tests"
+
+      - name: Break tests
+        if: ${{ inputs.breaktests }}
+        run: exit 1
+
+  lint:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lint
+        run: echo "Running lint"
+
+  deploy:
+    needs: [test, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: echo "Deploying application"
+
+  report:
+    needs: [test, lint]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: |
+          echo "Test result = ${{ needs.test.result }}"
+          echo "Lint result = ${{ needs.lint.result }}"
