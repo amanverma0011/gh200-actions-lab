@@ -1,0 +1,28 @@
+name: anchors
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env: &common-env
+      NODE_ENV: test
+      LOG_LEVEL: info
+
+    steps: &common-steps
+      - name: Print environment variables
+        run: |
+          echo "NODE_ENV is $NODE_ENV"
+          echo "LOG_LEVEL is $LOG_LEVEL"
+
+      - name: Print job name
+        run: echo "Running job $GITHUB_JOB"
+
+  test:
+    runs-on: ubuntu-latest
+
+    env: *common-env
+
+    steps: *common-steps
